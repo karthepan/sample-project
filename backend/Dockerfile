@@ -2,8 +2,7 @@ FROM node:18-alpine
 
 WORKDIR /app
 
-COPY package.json ./
-RUN npm install
+RUN npm init -y && npm install express cors
 
 COPY script.js ./
 
