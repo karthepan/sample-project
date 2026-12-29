@@ -1,4 +1,4 @@
-apiVersion: v1
+apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: backend-deployment
@@ -17,4 +17,4 @@ spec:
         - name: backend-conatiner
           image: karthepan19/backend
           ports:
-            - contaierPort: 3000
+            - containerPort: 3000
