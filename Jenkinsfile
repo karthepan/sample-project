@@ -8,7 +8,10 @@ pipeline {
         }
         stage('build') {
             steps {
-                sh 'docker-compose up -d --build'
+                sh '''
+                docker pull karthepan19/frontend
+                docker pull karthepan19/backend
+                docker-compose up -d --build'
             }
         }
     }
