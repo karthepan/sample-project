@@ -11,7 +11,8 @@ pipeline {
                 sh '''
                 docker pull karthepan19/frontend
                 docker pull karthepan19/backend
-                docker-compose up -d --build'
+                docker-compose up -d --build
+                '''
             }
         }
     }
