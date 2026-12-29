@@ -24,22 +24,6 @@ pipeline {
             }
         }
 
-        stage('Push to Docker Hub') {
-            steps {
-                withCredentials([usernamePassword(
-                    credentialsId: 'dockerhub-creds',
-                    usernameVariable: 'karthepan19',
-                    passwordVariable: 'Dockerhub'
-                )]) {
-                    sh '''
-                    echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin
-                    docker push $FRONTEND_IMAGE
-                    docker push $BACKEND_IMAGE
-                    '''
-                }
-            }
-        }
-
         stage('Deploy to Minikube') {
             steps {
                 sh '''
